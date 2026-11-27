@@ -77,7 +77,10 @@ const envSchema = z.object({
   /** Max new registration submissions per IP per hour. */
   REGISTRATION_RATE_LIMIT_MAX: z.coerce.number().default(10),
 
-  // ── Email / SMTP ──────────────────────────────────────────────────────────
+  // ── Email / SMTP & Brevo HTTP API ─────────────────────────────────────────
+  /** Optional Brevo HTTP API key (uses HTTPS port 443; works on Render Free Tier). */
+  BREVO_API_KEY: z.string().optional().default(''),
+
   /** SMTP server hostname, e.g. "smtp.gmail.com". */
   SMTP_HOST: z.string().optional().default(''),
 

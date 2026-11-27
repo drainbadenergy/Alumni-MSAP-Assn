@@ -40,6 +40,11 @@ const RETRY_BASE_DELAY_MS = 500;
  *
  * @type {boolean}
  */
+const isBrevoConfigured = Boolean(
+  env.BREVO_API_KEY &&
+  env.BREVO_API_KEY.trim().length > 10
+);
+
 const isSmtpConfigured = Boolean(
   env.SMTP_HOST &&
   env.SMTP_USER &&
@@ -65,7 +70,9 @@ const isDkimConfigured = Boolean(
 /** @type {import('nodemailer').Transporter | null} */
 let transporter = null;
 
-if (isSmtpConfigured) {
+if (isBrevoConfigured) {
+  logger.info('Brevo HTTP email API ready (HTTPS port 443)');
+} else if (isSmtpConfigured) {
   /**
    * DKIM options injected into the transport when all three DKIM env vars are
    * present. The private key supports both escaped `\n` (common in CI secrets)
@@ -186,6 +193,57 @@ async function withRetry(fn, maxAttempts = MAX_RETRIES, baseDelayMs = RETRY_BASE
  *
  * @throws {Error} Only if the SMTP transporter is live and all retry attempts fail.
  */
+/**
+ * Parses a "Name <email@domain>" string into { name, email } for Brevo's API.
+ *
+ * @param {string} fromStr
+ * @returns {{ name: string, email: string }}
+ */
+function parseSender(fromStr = '') {
+  const match = String(fromStr).match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+  if (match) {
+    return { name: match[1] || 'MSAP Alumni', email: match[2].trim() };
+  }
+  const fallbackEmail = String(fromStr).includes('@') ? String(fromStr).trim() : (env.SMTP_USER || env.NOTIFY_EMAIL);
+  return { name: 'MSAP Alumni', email: fallbackEmail };
+}
+
+/**
+ * Sends an email via Brevo's HTTPS REST API (port 443 — bypasses SMTP port blocks).
+ *
+ * @param {import('nodemailer').SendMailOptions} mailOptions
+ * @returns {Promise<{ messageId: string, provider: string }>}
+ */
+async function sendViaBrevo(mailOptions) {
+  const sender = parseSender(mailOptions.from || env.SMTP_FROM);
+  const recipients = Array.isArray(mailOptions.to)
+    ? mailOptions.to.map((email) => ({ email: String(email).trim() }))
+    : [{ email: String(mailOptions.to).trim() }];
+
+  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      accept: 'application/json',
+      'content-type': 'application/json',
+      'api-key': env.BREVO_API_KEY.trim(),
+    },
+    body: JSON.stringify({
+      sender,
+      to: recipients,
+      subject: mailOptions.subject,
+      htmlContent: mailOptions.html || undefined,
+      textContent: mailOptions.text || undefined,
+    }),
+    signal: AbortSignal.timeout(10000),
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(`Brevo API error (${response.status}): ${data?.message || response.statusText}`);
+  }
+  return { messageId: data.messageId || `brevo-${Date.now()}`, provider: 'brevo' };
+}
+
 export async function sendMail(mailOptions) {
   const fullOptions = {
     from: env.SMTP_FROM,
@@ -202,6 +260,13 @@ export async function sendMail(mailOptions) {
     logger.info(`  Subject: ${fullOptions.subject}`);
     logger.info('────────────────────────────────────────────────────────────');
     return { messageId: `test-${Date.now()}@msap.local`, testMode: true };
+  }
+
+  // ── Brevo HTTPS API (preferred on cloud hosts like Render) ───────────────
+  if (isBrevoConfigured) {
+    const info = await withRetry(() => sendViaBrevo(fullOptions));
+    logger.info(`Email sent via Brevo: ${info.messageId} → ${fullOptions.to}`);
+    return info;
   }
 
   // ── Real SMTP send with retry ────────────────────────────────────────────
