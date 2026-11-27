@@ -12,13 +12,14 @@ const ALLOWED_CATEGORIES   = ['General', 'Events', 'Cultural', 'Sports', 'Alumni
 export const createGalleryItemSchema = z.object({
   title: z
     .string({ required_error: 'Title is required' })
-    .min(2, 'Title must be at least 2 characters')
-    .max(200, 'Title cannot exceed 200 characters')
-    .trim(),
+    .trim()
+    .min(1, 'Title is required')
+    .max(200, 'Title cannot exceed 200 characters'),
   caption: z.string().max(1000, 'Caption cannot exceed 1000 characters').optional().or(z.literal('')),
   imageUrl: z
     .string({ required_error: 'Image URL is required' })
-    .url('imageUrl must be a valid URL')
+    .trim()
+    .min(1, 'Image URL is required')
     .max(1000, 'Image URL is too long'),
   sourceType: z
     .enum(ALLOWED_SOURCE_TYPES, {

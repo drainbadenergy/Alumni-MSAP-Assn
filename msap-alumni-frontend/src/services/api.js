@@ -86,10 +86,12 @@ export async function request(endpoint, options = {}) {
       const result = await response.json().catch(() => null);
 
       if (!response.ok) {
-        const errorMessage =
-          result?.message ||
-          (result?.errors && result.errors.map((e) => e.message).join(', ')) ||
-          `Request failed with status ${response.status}`;
+        const details = Array.isArray(result?.errors) && result.errors.length > 0
+          ? result.errors.map((e) => e.message).filter(Boolean).join(', ')
+          : '';
+        const errorMessage = details
+          ? `${result?.message ? `${result.message}: ` : ''}${details}`
+          : (result?.message || `Request failed with status ${response.status}`);
 
         const error = new Error(errorMessage);
         error.status = response.status;

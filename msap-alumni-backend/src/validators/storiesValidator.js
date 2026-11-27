@@ -13,28 +13,32 @@ const ALLOWED_CATEGORIES = [
 export const createStorySchema = z.object({
   title: z
     .string({ required_error: 'Title is required' })
-    .min(5, 'Title must be at least 5 characters')
-    .max(255, 'Title cannot exceed 255 characters')
-    .trim(),
+    .trim()
+    .min(1, 'Title is required')
+    .max(255, 'Title cannot exceed 255 characters'),
   source: z
-    .string({ required_error: 'Source is required' })
-    .min(2, 'Source must be at least 2 characters')
+    .string()
+    .trim()
     .max(100, 'Source cannot exceed 100 characters')
-    .trim(),
+    .optional()
+    .or(z.literal(''))
+    .default('MSAP Alumni'),
   publishedDate: z
-    .string({ required_error: 'Published date is required' })
-    .min(2, 'Published date is required')
+    .string()
+    .trim()
     .max(50)
-    .trim(),
+    .optional()
+    .or(z.literal('')),
   imageUrl: z
-    .string({ required_error: 'Image URL is required' })
-    .url('imageUrl must be a valid URL')
-    .max(500, 'Image URL is too long'),
+    .string({ required_error: 'Cover image is required' })
+    .trim()
+    .min(1, 'Cover image is required')
+    .max(1000, 'Image URL is too long'),
   excerpt: z
-    .string({ required_error: 'Excerpt is required' })
-    .min(10, 'Excerpt must be at least 10 characters')
-    .max(500, 'Excerpt cannot exceed 500 characters')
-    .trim(),
+    .string({ required_error: 'Summary / Excerpt is required' })
+    .trim()
+    .min(1, 'Summary / Excerpt is required')
+    .max(500, 'Excerpt cannot exceed 500 characters'),
   category: z
     .enum(ALLOWED_CATEGORIES, {
       errorMap: () => ({ message: `category must be one of: ${ALLOWED_CATEGORIES.join(', ')}` }),
