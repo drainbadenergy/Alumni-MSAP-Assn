@@ -11,77 +11,10 @@ import crypto from 'crypto';
 import { supabase, isConfigured } from '../config/supabase.js';
 import { logger } from '../config/logger.js';
 
-const initialEvents = [
-  {
-    id: '1',
-    date_display: 'Aug 15, 2026',
-    time_display: '10:00 AM – 6:00 PM IST',
-    title: '51st Annual MSAP Alumni Meet & Cultural Reunion 2026',
-    location: 'Symbiosis Vishwabhavan Auditorium, SB Road, Pune',
-    category: 'Flagship',
-    description: 'The premier annual gathering of all Manipur students and alumni across Pune universities and colleges. Featuring keynote addresses by distinguished alumni, traditional cultural performances, felicitation of achievers, interactive batch reunions, and community lunch.',
-    is_featured: true,
-    registration_link: 'https://msap.org/events/annual-meet-2026',
-  },
-  {
-    id: '2',
-    date_display: 'Sep 10, 2026',
-    time_display: '7:00 PM – 9:00 PM IST',
-    title: 'Global Career Networking & Tech Mentorship Night',
-    location: 'Virtual (Zoom / Google Meet)',
-    category: 'Career',
-    description: 'Connect with seasoned MSAP alumni leaders across tech, finance, civil services, design, and academia. Tailored breakout rooms for resume reviews, referral discussions, and career transitions.',
-    is_featured: true,
-    registration_link: 'https://msap.org/events/career-night',
-  },
-  {
-    id: '3',
-    date_display: 'Mar 03, 2026',
-    time_display: '4:00 PM – 10:00 PM IST',
-    title: 'Yaoshang Cultural Festival & Alumni Thabal Chongba',
-    location: 'Classic Grande Lawn, Imphal & Pune Chapter Venue',
-    category: 'Cultural',
-    description: "Celebrate Manipur's vibrant spring festival of colors, music, and dance. Featuring traditional Thabal Chongba, indigenous delicacies, folk music performances, and inter-batch social mixer. Families and friends warmly welcome.",
-    is_featured: true,
-    registration_link: 'https://msap.org/events/yaoshang-2026',
-  },
-  {
-    id: '4',
-    date_display: 'Jul 20, 2026',
-    time_display: '6:00 PM – 8:00 PM IST',
-    title: 'New Alumni & Fresh Graduates Pune Welcome 2026',
-    location: 'FC Road Cultural Hub, Pune & Hybrid Online',
-    category: 'Onboarding',
-    description: 'An orientation and warm reception for newly graduated students arriving in or transitioning from Pune. Meet senior alumni, learn about city housing, job networks, and getting involved in MSAP initiatives.',
-    is_featured: false,
-    registration_link: 'https://msap.org/events/new-graduates',
-  },
-  {
-    id: '5',
-    date_display: 'Mar 14, 2026',
-    time_display: '11:00 AM – 4:00 PM IST',
-    title: 'Pune Manipuri Spring Meet & Sports Gala',
-    location: 'SP College Ground, Pune',
-    category: 'Community',
-    description: 'A fun-filled outdoor day of community football, badminton tournament, indigenous games, and potluck picnic celebrating brotherhood and wellness.',
-    is_featured: false,
-    registration_link: 'https://msap.org/events/spring-meet',
-  },
-  {
-    id: '6',
-    date_display: 'Oct 05, 2026',
-    time_display: '6:00 PM – 8:30 PM IST',
-    title: 'MSAP Alumni Mentorship & Placement Drive 2026',
-    location: 'Hybrid (Pune University Hall & Virtual)',
-    category: 'Career',
-    description: 'Connecting graduating college students with senior alumni for mock technical interviews, HR guidance, and direct corporate recruitment pipelines.',
-    is_featured: false,
-    registration_link: 'https://msap.org/events/mentorship-drive',
-  },
-];
+const initialEvents = [];
 
 /** @type {Array<object>} Mutable in-memory event list for local development. */
-let mockEvents = [...initialEvents];
+let mockEvents = [];
 
 
 /**
@@ -117,21 +50,6 @@ export class EventsService {
             res = res.filter((e) => e.is_featured === isFeatured);
           }
           return res;
-        }
-
-        // If the events table in Supabase was created but has 0 rows, auto-seed it once
-        if (Array.isArray(data) && data.length === 0 && !category && typeof isFeatured !== 'boolean') {
-          try {
-            const toInsert = initialEvents.map(({ id: _id, ...rest }) => rest);
-            const { data: seeded, error: seedErr } = await supabase.from('events').insert(toInsert).select();
-            if (!seedErr && seeded && seeded.length > 0) {
-              logger.info(`Auto-seeded ${seeded.length} initial events into Supabase`);
-              return seeded;
-            }
-          } catch (seedErr) {
-            logger.warn('Auto-seed events failed, using mock data:', { error: seedErr.message });
-            return [...mockEvents];
-          }
         }
 
         return data;

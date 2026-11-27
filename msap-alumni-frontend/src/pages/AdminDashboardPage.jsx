@@ -1431,11 +1431,7 @@ export default function AdminDashboardPage() {
   const handleAction = async (id, newStatus, notes) => {
     setActionLoading(id);
     try {
-      const target = registrations.find((r) => r.id === id);
-      await updateRegistrationStatus(id, newStatus, notes, {
-        expectedStatus: target?.status,
-        lastKnownUpdatedAt: target?.updated_at,
-      });
+      await updateRegistrationStatus(id, newStatus, notes);
       // Optimistically update the local row
       setRegistrations((prev) =>
         prev.map((r) => r.id === id ? { ...r, status: newStatus, admin_notes: notes } : r)

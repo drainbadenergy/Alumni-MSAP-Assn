@@ -212,7 +212,6 @@ export default function ArticlesAdminView({ darkMode = false }) {
       };
 
       if (editingStory) {
-        payload.lastKnownUpdatedAt = editingStory.updated_at || editingStory.updatedAt;
         await updateStory(editingStory.id, payload);
       } else {
         await createStory(payload);

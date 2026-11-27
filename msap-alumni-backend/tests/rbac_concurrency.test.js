@@ -6,59 +6,37 @@ import { ConflictError, ForbiddenError } from '../src/utils/apiError.js';
 import { authorize } from '../src/middlewares/rbac.js';
 import { ROLES, ALUMNI_STATUS } from '../src/constants/roles.js';
 
-describe('Concurrency & Race Condition Prevention', () => {
-  test('StoriesService.update throws ConflictError when lastKnownUpdatedAt is superseded', async () => {
-    // 1. Create a test story
+describe('Admin Updates Without Blocking Concurrency Checks', () => {
+  test('StoriesService.update succeeds without throwing ConflictError even with older timestamp', async () => {
     const story = await StoriesService.create({
-      title: 'Concurrency Test Article',
+      title: 'Update Test Article',
       source: 'MSAP News',
       publishedDate: 'October 2026',
       imageUrl: 'https://example.com/test.jpg',
-      excerpt: 'Concurrency and conflict detection test excerpt.',
+      excerpt: 'Update test excerpt.',
       content: 'Initial article content.',
     });
 
     assert.ok(story.id, 'Story must be created');
 
-    // 2. Simulate concurrent modification (story updated on server)
     const supersededTimestamp = new Date(Date.now() - 60000).toISOString();
-
-    // 3. Attempt update with stale timestamp
-    await assert.rejects(
-      async () => {
-        await StoriesService.update(story.id, {
-          title: 'Attempted Overwrite Title',
-          lastKnownUpdatedAt: supersededTimestamp,
-        });
-      },
-      (err) => {
-        assert.ok(err instanceof ConflictError, 'Error must be an instance of ConflictError');
-        assert.ok(err.message.includes('Conflict detected'), 'Message must explain conflict');
-        return true;
-      }
-    );
+    const updated = await StoriesService.update(story.id, {
+      title: 'Updated Article Title',
+      lastKnownUpdatedAt: supersededTimestamp,
+    });
+    assert.strictEqual(updated.title, 'Updated Article Title');
   });
 
-  test('AlumniService.updateStatus throws ConflictError when expectedStatus does not match', async () => {
-    // Look up an existing verified registration in mock seed data
+  test('AlumniService.updateStatus succeeds without throwing ConflictError even if expectedStatus differs', async () => {
     const verifiedAlumni = await AlumniService.findByEmail('linthoi.t@outlook.com');
     assert.ok(verifiedAlumni, 'Mock alumni should be present');
     assert.strictEqual(verifiedAlumni.status, ALUMNI_STATUS.VERIFIED);
 
-    // Attempt to review assuming status is PENDING (simulating double-review race condition)
-    await assert.rejects(
-      async () => {
-        await AlumniService.updateStatus(verifiedAlumni.id, {
-          status: ALUMNI_STATUS.VERIFIED,
-          expectedStatus: ALUMNI_STATUS.PENDING,
-        });
-      },
-      (err) => {
-        assert.ok(err instanceof ConflictError, 'Error must be an instance of ConflictError');
-        assert.ok(err.message.includes('Conflict detected'), 'Message must explain conflict');
-        return true;
-      }
-    );
+    const updated = await AlumniService.updateStatus(verifiedAlumni.id, {
+      status: ALUMNI_STATUS.VERIFIED,
+      expectedStatus: ALUMNI_STATUS.PENDING,
+    });
+    assert.strictEqual(updated.status, ALUMNI_STATUS.VERIFIED);
   });
 });
 

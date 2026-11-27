@@ -458,22 +458,6 @@ export class AlumniService {
         .maybeSingle();
 
       if (current) {
-        if (expectedStatus && current.status !== expectedStatus) {
-          throw new ConflictError(
-            `Conflict detected: This application has already been updated to ${current.status} by another administrator.`
-          );
-        }
-
-      if (lastKnownUpdatedAt) {
-        const currentUpdatedTime = new Date(current.updated_at || current.created_at || 0).getTime();
-        const clientKnownTime = new Date(lastKnownUpdatedAt).getTime();
-        if (!isNaN(currentUpdatedTime) && !isNaN(clientKnownTime) && currentUpdatedTime > clientKnownTime + 1000) {
-          throw new ConflictError(
-            'Conflict detected: This applicant record was modified by another administrator. Please refresh the list before proceeding.'
-          );
-        }
-      }
-
       // Validate adminId against admins table to avoid 23503 foreign key violation
       if (adminId && adminId !== '00000000-0000-0000-0000-000000000001') {
         const { data: adminExists } = await supabase
@@ -520,22 +504,6 @@ export class AlumniService {
     const item = mockRegistrations.find((r) => r.id === id);
     if (!item) {
       throw new NotFoundError('Alumni registration record not found');
-    }
-
-    if (expectedStatus && item.status !== expectedStatus) {
-      throw new ConflictError(
-        `Conflict detected: This application has already been updated to ${item.status} by another administrator.`
-      );
-    }
-
-    if (lastKnownUpdatedAt) {
-      const currentUpdatedTime = new Date(item.updated_at || item.created_at || 0).getTime();
-      const clientKnownTime = new Date(lastKnownUpdatedAt).getTime();
-      if (!isNaN(currentUpdatedTime) && !isNaN(clientKnownTime) && currentUpdatedTime > clientKnownTime + 1000) {
-        throw new ConflictError(
-          'Conflict detected: This applicant record was modified by another administrator. Please refresh the list before proceeding.'
-        );
-      }
     }
 
     const fallbackPayload = {
