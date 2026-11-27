@@ -367,14 +367,17 @@ export class AuthService {
 
     if (credential) {
       try {
-        // Always verify the ID token with Google's tokeninfo endpoint.
-        // SECURITY: Never decode unverified JWT payload — always verify signature via Google's endpoint.
-        const response = await fetch(
-          `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
-        );
-        if (response.ok) {
+        const isJwt = credential.split('.').length === 3;
+        if (isJwt) {
+          // Verify Google ID Token (JWT from One-Tap / Sign-In button)
+          const response = await fetch(
+            `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
+          );
+          if (!response.ok) {
+            logger.warn('Google id_token verification rejected by tokeninfo.');
+            throw new UnauthorizedError('Unable to verify Google credentials. Please try signing in again.');
+          }
           const data = await response.json();
-          // Validate the audience to prevent token reuse from other apps
           if (env.GOOGLE_CLIENT_ID && data.aud !== env.GOOGLE_CLIENT_ID) {
             logger.warn('Google token audience mismatch — possible token replay attack', {
               expected: env.GOOGLE_CLIENT_ID, received: data.aud,
@@ -384,9 +387,34 @@ export class AuthService {
           resolvedEmail = data.email;
           if (data.name && !resolvedName) resolvedName = data.name;
         } else {
-          // Tokeninfo endpoint rejected the token — do NOT fall back to unverified payload
-          logger.warn('Google tokeninfo endpoint rejected token. Credential may be expired or invalid.');
-          throw new UnauthorizedError('Unable to verify Google credentials. Please try signing in again.');
+          // Verify Google OAuth2 Access Token (from oauth2.initTokenClient popup)
+          const tokenInfoRes = await fetch(
+            `https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=${encodeURIComponent(credential)}`
+          );
+          if (!tokenInfoRes.ok) {
+            logger.warn('Google access_token verification rejected by tokeninfo.');
+            throw new UnauthorizedError('Unable to verify Google credentials. Please try signing in again.');
+          }
+          const tokenInfo = await tokenInfoRes.json();
+          const tokenAudience = tokenInfo.aud || tokenInfo.azp;
+          if (env.GOOGLE_CLIENT_ID && tokenAudience && tokenAudience !== env.GOOGLE_CLIENT_ID) {
+            logger.warn('Google access_token audience mismatch', {
+              expected: env.GOOGLE_CLIENT_ID, received: tokenAudience,
+            });
+            throw new UnauthorizedError('Invalid Google credentials. Please sign in again.');
+          }
+
+          resolvedEmail = tokenInfo.email;
+          if (!resolvedEmail) {
+            const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+              headers: { Authorization: `Bearer ${credential}` },
+            });
+            if (userInfoRes.ok) {
+              const userInfo = await userInfoRes.json();
+              resolvedEmail = userInfo.email;
+              if (userInfo.name && !resolvedName) resolvedName = userInfo.name;
+            }
+          }
         }
       } catch (err) {
         if (err.statusCode) throw err;
