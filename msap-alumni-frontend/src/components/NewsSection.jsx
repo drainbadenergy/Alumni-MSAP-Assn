@@ -110,37 +110,28 @@ export default function NewsSection() {
         </Link>
       </div>
 
-      {/* ─── Premium Editorial Spotlight Hero Showcase ─── */}
+      {/* ─── Editorial Spotlight Showcase ─── */}
       {currentSpotlight && (
-        <div className="relative mb-16 rounded-2xl overflow-hidden bg-gradient-to-br from-[#181129] via-[#24173D] to-[#120B20] text-[#FAF8F5] border border-lavender/35 shadow-[0_20px_50px_rgba(26,14,50,0.35)] p-6 sm:p-10 lg:p-12 transition-all duration-500">
-          {/* Ambient Lighting Orbs */}
-          <div className="absolute -top-24 -left-24 w-96 h-96 bg-purple-600/25 rounded-full blur-[110px] pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-amber-500/20 rounded-full blur-[110px] pointer-events-none" />
-
-          <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="mb-16 rounded-sm bg-card border border-main p-6 sm:p-10 lg:p-12 transition-colors">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Editorial Details */}
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
-                {/* Glowing Animated Badge */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 via-amber-400/15 to-transparent border border-amber-400/40 text-amber-300 text-xs font-black uppercase tracking-[0.2em] mb-6 shadow-sm">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
-                  </span>
-                  <span>✦ OFFICIAL SPOTLIGHT</span>
+                <div className="inline-flex items-center px-3 py-1 rounded-xs bg-section-alt border border-main text-lavender text-[11px] font-bold uppercase tracking-[0.18em] mb-5">
+                  <span>Official Spotlight</span>
                 </div>
 
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C3B5DA] mb-3">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted mb-3">
                   {currentSpotlight.cardLabel}
                 </p>
 
-                <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.6rem] text-[#FAF8F5] font-bold leading-[1.18] mb-5 tracking-tight group">
-                  <Link to={`/news/${currentSpotlight.slug}`} className="hover:text-amber-300 transition-colors">
+                <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.4rem] text-ink font-bold leading-[1.18] mb-5 tracking-tight">
+                  <Link to={`/news/${currentSpotlight.slug}`} className="hover:text-lavender transition-colors">
                     {currentSpotlight.title}
                   </Link>
                 </h3>
 
-                <p className="text-[#D8D0E8] text-base sm:text-lg leading-relaxed mb-8 max-w-xl font-normal line-clamp-4">
+                <p className="text-stone text-base sm:text-lg leading-relaxed mb-8 max-w-xl font-normal line-clamp-4">
                   {currentSpotlight.excerpt}
                 </p>
               </div>
@@ -149,14 +140,14 @@ export default function NewsSection() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   to={`/news/${currentSpotlight.slug}`}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-ink font-extrabold text-xs uppercase tracking-[0.16em] hover:brightness-110 hover:-translate-y-0.5 transition-all shadow-[0_10px_25px_rgba(245,158,11,0.3)]"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-sm bg-lavender hover:bg-lavender-dark text-white font-semibold text-xs uppercase tracking-[0.14em] transition-colors"
                 >
                   <span>Read Spotlight Story</span>
                   <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   to="/news"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-sm border border-white/20 hover:border-white/50 text-white/90 hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-sm border border-main hover:border-ink text-ink text-xs font-semibold uppercase tracking-wider transition-colors"
                 >
                   <span>Browse Archive</span>
                   <span aria-hidden="true">↗</span>
@@ -167,7 +158,7 @@ export default function NewsSection() {
             {/* Right Column: Hero Cover Photo */}
             <div className="lg:col-span-6">
               <div className="relative group">
-                <Link to={`/news/${currentSpotlight.slug}`} className="block overflow-hidden rounded-xl border border-white/15 shadow-2xl relative bg-black/40">
+                <Link to={`/news/${currentSpotlight.slug}`} className="block overflow-hidden rounded-xs border border-main bg-section-alt relative">
                   <div className="aspect-[16/10] overflow-hidden">
                     <img
                       src={currentSpotlight.coverImage || 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200'}
@@ -175,12 +166,12 @@ export default function NewsSection() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white font-medium">
-                    <span className="bg-amber-500 text-black px-3 py-1 rounded-full uppercase tracking-wider font-extrabold text-[11px] shadow-sm">
+                    <span className="bg-ink/85 text-parchment px-2.5 py-1 rounded-xs uppercase tracking-wider font-semibold text-[11px] border border-white/15">
                       {currentSpotlight.category || 'Spotlight'}
                     </span>
-                    <span className="text-white/90 font-semibold drop-shadow">
+                    <span className="text-white/90 font-semibold">
                       {currentSpotlight.dateDisplay}
                     </span>
                   </div>
@@ -191,9 +182,9 @@ export default function NewsSection() {
 
           {/* ─── Multi-Spotlight Reel Bar ─── */}
           {spotlightStories.length > 1 && (
-            <div className="relative z-10 mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-xs text-[#C5B9DB] font-medium">
-                <span className="uppercase tracking-widest text-[10px] font-bold text-amber-300">Spotlight Reel:</span>
+            <div className="mt-10 pt-6 border-t border-main flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-2 text-xs text-muted font-medium">
+                <span className="uppercase tracking-widest text-[10px] font-bold text-lavender">Spotlight Reel:</span>
                 <span>Story {activeSpotlightIndex + 1} of {spotlightStories.length}</span>
               </div>
               <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
@@ -202,13 +193,13 @@ export default function NewsSection() {
                     key={story.id}
                     type="button"
                     onClick={() => setActiveSpotlightIndex(idx)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer truncate max-w-[220px] text-left shrink-0 ${
+                    className={`px-3.5 py-1.5 rounded-xs text-xs font-semibold transition-colors cursor-pointer truncate max-w-[220px] text-left shrink-0 ${
                       activeSpotlightIndex === idx
-                        ? 'bg-amber-400 text-black font-extrabold shadow-md shadow-amber-400/25 ring-2 ring-amber-300'
-                        : 'bg-white/10 text-white/70 hover:bg-white/20 hover:text-white'
+                        ? 'bg-ink text-parchment'
+                        : 'bg-section-alt text-stone hover:text-ink border border-main'
                     }`}
                   >
-                    ✦ {story.title}
+                    {story.title}
                   </button>
                 ))}
               </div>

@@ -40,8 +40,7 @@ export default function NewsCard({ item }) {
                 }}
               />
               {item.isFeatured && (
-                <div className="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-black text-[11px] font-black uppercase tracking-wider shadow-lg border border-amber-300/60">
-                  <span className="text-xs">⭐</span>
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-xs bg-ink/85 text-parchment text-[10px] font-bold uppercase tracking-wider border border-white/15">
                   <span>Spotlight</span>
                 </div>
               )}
@@ -50,15 +49,15 @@ export default function NewsCard({ item }) {
         ) : (
           <Link
             to={`/news/${item.slug}`}
-            className="mb-5 flex items-center justify-between border-l-3 border-amber-400 pl-4 pr-4 h-24 bg-card hover:bg-section-alt transition-colors"
+            className="mb-5 flex items-center justify-between border-l-3 border-lavender pl-4 pr-4 h-24 bg-card hover:bg-section-alt transition-colors"
             aria-label={`Read ${item.title}`}
           >
             <span className="font-display text-lavender italic text-4xl leading-none select-none" aria-hidden="true">
               “
             </span>
             {item.isFeatured && (
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-600 text-[10px] font-black uppercase tracking-wider border border-amber-400/40">
-                ⭐ Spotlight
+              <span className="px-2.5 py-0.5 rounded-xs bg-lavender/10 text-lavender text-[10px] font-bold uppercase tracking-wider border border-lavender/30">
+                Spotlight
               </span>
             )}
           </Link>

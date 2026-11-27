@@ -145,7 +145,7 @@ export default function HeroSection() {
 
                   {/* Top Floating Tag & Slide Counter */}
                   <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-stone-900/80 backdrop-blur-md text-amber-300 text-[11px] font-bold uppercase tracking-wider border border-amber-400/30">
+                    <span className="px-3 py-1 rounded-xs bg-ink/80 backdrop-blur-md text-parchment text-[11px] font-bold uppercase tracking-wider border border-white/20">
                       ★ {activeSlide.tag}
                     </span>
                   </div>
@@ -180,7 +180,7 @@ export default function HeroSection() {
                         type="button"
                         onClick={() => setCurrentSlide(i)}
                         className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                          i === currentSlide ? 'w-7 bg-amber-400 shadow-sm' : 'w-2 bg-white/60 hover:bg-white'
+                          i === currentSlide ? 'w-7 bg-white shadow-sm' : 'w-2 bg-white/55 hover:bg-white'
                         }`}
                         aria-label={`Jump to slide ${i + 1}`}
                       />
