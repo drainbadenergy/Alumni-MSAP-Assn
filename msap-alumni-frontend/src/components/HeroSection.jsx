@@ -146,7 +146,7 @@ export default function HeroSection() {
                   {/* Top Floating Tag & Slide Counter */}
                   <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
                     <span className="px-3 py-1 rounded-xs bg-ink/80 backdrop-blur-md text-parchment text-[11px] font-bold uppercase tracking-wider border border-white/20">
-                      ★ {activeSlide.tag}
+                      {activeSlide.tag}
                     </span>
                   </div>
 

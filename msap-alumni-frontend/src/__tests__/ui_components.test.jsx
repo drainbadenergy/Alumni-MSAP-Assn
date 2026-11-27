@@ -75,7 +75,7 @@ describe('MSAP Alumni UI Unit Tests', () => {
         <NewsCard item={mockNews} />
       </MemoryRouter>
     );
-    expect(htmlGuest).not.toContain('✏️ Edit');
+    expect(htmlGuest).not.toContain('>Edit<');
 
     // Moderator session: has Edit button
     sessionStorage.setItem('msap_admin_user', JSON.stringify({ role: 'MODERATOR', name: 'Editor Mod' }));
@@ -84,7 +84,7 @@ describe('MSAP Alumni UI Unit Tests', () => {
         <NewsCard item={mockNews} />
       </MemoryRouter>
     );
-    expect(htmlModerator).toContain('✏️ Edit');
+    expect(htmlModerator).toContain('>Edit<');
   });
 
   it('MembershipPage renders tiers, perks, and FAQ sections', () => {

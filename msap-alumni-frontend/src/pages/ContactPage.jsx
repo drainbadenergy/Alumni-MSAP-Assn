@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 
 const CONTACT_CHANNELS = [
   {
-    icon: '✉️',
     title: 'Official Email',
     detail: 'alumni.msap1973@gmail.com',
     actionLabel: 'Send email',
@@ -11,7 +10,6 @@ const CONTACT_CHANNELS = [
     note: 'Response within 24–48 hours for general and membership enquiries.',
   },
   {
-    icon: '💬',
     title: 'Official Community',
     detail: 'Association of MSAP Alumni, Manipur',
     actionLabel: 'Visit Facebook page',
@@ -19,7 +17,6 @@ const CONTACT_CHANNELS = [
     note: 'Join discussions, photo updates, and live event announcements.',
   },
   {
-    icon: '📍',
     title: 'Registered Headquarters',
     detail: 'Imphal, Manipur — 795001',
     actionLabel: 'View on map',
@@ -82,9 +79,6 @@ export default function ContactPage() {
                     className="p-6 bg-card border border-main rounded-sm hover:border-lavender/50 transition-colors"
                   >
                     <div className="flex items-start gap-4">
-                      <span className="text-2xl p-2.5 bg-section-alt rounded-sm border border-main/60 shrink-0">
-                        {ch.icon}
-                      </span>
                       <div className="flex-1 min-w-0">
                         <h3 className="font-display font-bold text-ink text-lg">{ch.title}</h3>
                         <p className="text-sm font-semibold text-lavender mt-0.5 break-all">{ch.detail}</p>

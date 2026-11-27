@@ -425,7 +425,7 @@ export default function AlumniLoginPage() {
               {errorType === 'not_registered' ? (
                 <div className="p-4 rounded-sm border border-red-300 bg-red-100/70 text-red-800 text-sm leading-relaxed space-y-2.5">
                   <div className="flex items-start gap-2">
-                    <span className="text-base">⚠️</span>
+                    <span className="text-base"></span>
                     <div>
                       <strong className="block font-bold">Email Not Registered</strong>
                       <span>{error}</span>
@@ -441,7 +441,7 @@ export default function AlumniLoginPage() {
               ) : errorType === 'pending' ? (
                 <div className="p-4 rounded-sm border border-amber-300 bg-amber-100/70 text-amber-900 text-sm leading-relaxed space-y-1.5">
                   <div className="flex items-start gap-2">
-                    <span className="text-base">⏳</span>
+                    <span className="text-base"></span>
                     <div>
                       <strong className="block font-bold text-amber-950">Verification Under Review</strong>
                       <span>{error}</span>
@@ -454,7 +454,7 @@ export default function AlumniLoginPage() {
               ) : errorType === 'needs_password' ? (
                 <div className="p-4 rounded-sm border border-lavender/40 bg-[#E4DCF5] text-lavender text-sm leading-relaxed space-y-2.5">
                   <div className="flex items-start gap-2">
-                    <span className="text-base">🎉</span>
+                    <span className="text-base"></span>
                     <div>
                       <strong className="block font-bold">Account Approved!</strong>
                       <span>{error}</span>
@@ -474,7 +474,7 @@ export default function AlumniLoginPage() {
                 </div>
               ) : (
                 <div className="p-4 rounded-sm border border-red-300 bg-red-100/70 text-red-800 text-sm font-semibold flex items-center gap-2">
-                  <span>⚠️</span>
+                  <span></span>
                   <span>{error}</span>
                 </div>
               )}

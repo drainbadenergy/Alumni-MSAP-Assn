@@ -70,10 +70,10 @@ export default function NewsCard({ item }) {
           {canEdit && (
             <Link
               to="/admin"
-              className="text-[11px] font-bold text-amber-800 bg-amber-100/80 hover:bg-amber-200 px-2 py-0.5 rounded-xs border border-amber-300 transition-colors"
+              className="text-[11px] font-bold text-ink bg-section-alt hover:bg-lavender/10 px-2 py-0.5 rounded-xs border border-main transition-colors"
               title="Edit story in Admin Portal"
             >
-              ✏️ Edit
+              Edit
             </Link>
           )}
         </div>
@@ -94,7 +94,7 @@ export default function NewsCard({ item }) {
 
         {/* Last edited metadata */}
         <p className="text-[11px] text-muted mb-4 flex items-center gap-1.5">
-          <span>🕒 Last edited:</span>
+          <span>Last edited:</span>
           <span className="font-medium text-stone/75">{lastEditedDate}</span>
           <span>·</span>
           <span>by {editorName}</span>

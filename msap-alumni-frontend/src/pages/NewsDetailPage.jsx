@@ -169,7 +169,7 @@ export default function NewsDetailPage() {
               </h1>
               {item.location && (
                 <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-lavender flex items-center gap-1.5">
-                  <span>📍</span>
+                  <span></span>
                   <span>{item.location}</span>
                 </p>
               )}
@@ -195,7 +195,7 @@ export default function NewsDetailPage() {
                   />
                   <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <span className="bg-stone-900/80 text-white text-xs px-3.5 py-1.5 rounded-full font-bold backdrop-blur-xs flex items-center gap-1.5 shadow-md">
-                      <span>🔍 Expand Photo</span>
+                      <span>Expand Photo</span>
                     </span>
                   </div>
                 </div>
@@ -244,7 +244,7 @@ export default function NewsDetailPage() {
                         />
                         <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                           <span className="bg-stone-900/80 text-white text-xs px-3.5 py-1.5 rounded-full font-bold backdrop-blur-xs flex items-center gap-1.5 shadow-md">
-                            <span>🔍 Expand</span>
+                            <span>Expand</span>
                           </span>
                         </div>
                       </div>
@@ -357,7 +357,7 @@ export default function NewsDetailPage() {
                     to="/admin"
                     className="w-full block text-center py-2 px-3 bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold rounded-xs border border-amber-300 transition-colors"
                   >
-                    ✏️ Edit Article in Admin Portal →
+                    Edit Article in Admin Portal →
                   </Link>
                 </div>
               )}

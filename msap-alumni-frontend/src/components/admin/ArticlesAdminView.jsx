@@ -479,7 +479,7 @@ export default function ArticlesAdminView({ darkMode = false }) {
                         transition: 'all 0.15s',
                       }}
                     >
-                      <span>{isSpotlighted ? '⭐ Spotlight' : '☆ Spotlight'}</span>
+                      <span>{isSpotlighted ? '⭐ Spotlight' : 'Spotlight'}</span>
                     </button>
                     <button
                       onClick={() => openEditModal(story)}
@@ -580,7 +580,7 @@ export default function ArticlesAdminView({ darkMode = false }) {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#DC2626', fontWeight: 700, fontSize: 13 }}>
-                    <span>⚠️</span>
+                    <span></span>
                     <span>Concurrency Conflict (Silent Overwrite Prevented)</span>
                   </div>
                   <p style={{ margin: 0, fontSize: 12, color: darkMode ? '#FCA5A5' : '#B91C1C', lineHeight: 1.4 }}>
@@ -771,7 +771,7 @@ export default function ArticlesAdminView({ darkMode = false }) {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 8 }}>
                   <div>
                     <label style={{ display: 'block', fontSize: 13, fontWeight: 700, color: textPrimary, margin: 0 }}>
-                      📸 Additional Article Photos &amp; Gallery ({additionalImages.length})
+                      Additional Article Photos &amp; Gallery ({additionalImages.length})
                     </label>
                     <p style={{ margin: '2px 0 0', fontSize: 11, color: textSecondary }}>
                       Add more photos to this article (e.g. event albums, award ceremonies, reunions). Displayed in high-res on the article page.

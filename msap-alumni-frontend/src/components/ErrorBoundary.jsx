@@ -36,8 +36,7 @@ export default class ErrorBoundary extends React.Component {
         <div className="min-h-screen bg-parchment flex items-center justify-center p-6 text-stone font-sans">
           <div className="max-w-md w-full bg-white rounded-xl shadow-lg border border-main p-8 text-center">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-lavender/10 flex items-center justify-center text-3xl">
-              🏛️
-            </div>
+                          </div>
             <h1 className="font-display text-2xl font-bold text-ink mb-2">
               Something went wrong
             </h1>

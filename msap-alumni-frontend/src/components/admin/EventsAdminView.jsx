@@ -304,11 +304,11 @@ export default function EventsAdminView({ darkMode = false }) {
                   </h3>
 
                   <div style={{ fontSize: 12, color: '#EAB308', fontWeight: 600, marginBottom: 4 }}>
-                    📅 {item.date_display || item.dateDisplay} · ⏰ {item.time_display || item.timeDisplay || item.time || 'TBD'}
+                    {item.date_display || item.dateDisplay} · {item.time_display || item.timeDisplay || item.time || 'TBD'}
                   </div>
 
                   <div style={{ fontSize: 12, color: textSecondary, marginBottom: 12 }}>
-                    📍 {item.location}
+                    {item.location}
                   </div>
 
                   <p style={{
@@ -345,7 +345,7 @@ export default function EventsAdminView({ darkMode = false }) {
                     }}
                     title={isFeaturedEvent ? 'Remove from Spotlight' : 'Spotlight on homepage calendar'}
                   >
-                    <span>{isFeaturedEvent ? '⭐ Featured' : '☆ Spotlight'}</span>
+                    <span>{isFeaturedEvent ? '⭐ Featured' : 'Spotlight'}</span>
                   </button>
                   <button
                     onClick={() => openEditModal(item)}

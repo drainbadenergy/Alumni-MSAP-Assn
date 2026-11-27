@@ -111,7 +111,7 @@ function Sidebar({ user, isSuperOrAdmin, activeFilter, onFilterChange, activeTab
             transition: 'all 0.15s',
           }}
         >
-          <span>📰</span>
+          <span></span>
           <span>Articles & Stories</span>
         </button>
         <button
@@ -126,7 +126,7 @@ function Sidebar({ user, isSuperOrAdmin, activeFilter, onFilterChange, activeTab
             transition: 'all 0.15s',
           }}
         >
-          <span>🗓️</span>
+          <span></span>
           <span>Events & Calendar</span>
         </button>
         <button
@@ -141,7 +141,7 @@ function Sidebar({ user, isSuperOrAdmin, activeFilter, onFilterChange, activeTab
             transition: 'all 0.15s',
           }}
         >
-          <span>🖼️</span>
+          <span></span>
           <span>Photo Gallery</span>
         </button>
 
@@ -164,7 +164,7 @@ function Sidebar({ user, isSuperOrAdmin, activeFilter, onFilterChange, activeTab
                 transition: 'all 0.15s',
               }}
             >
-              <span>👥</span>
+              <span></span>
               <span>Editorial Team & Roles</span>
             </button>
           </>
@@ -367,7 +367,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
                   cursor: 'help',
                 }}
               >
-                📝 {reg.admin_notes}
+                {reg.admin_notes}
               </span>
             )}
           </div>
@@ -398,7 +398,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
             onMouseOver={(e) => { e.currentTarget.style.transform = 'scale(1.2)'; }}
             onMouseOut={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
           >
-            ✏️
+            
           </button>
           <button
             id={`quick-delete-${reg.id}`}
@@ -421,7 +421,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
             onMouseOver={(e) => { e.currentTarget.style.color = '#DC2626'; e.currentTarget.style.transform = 'scale(1.2)'; }}
             onMouseOut={(e) => { e.currentTarget.style.color = '#9E92B5'; e.currentTarget.style.transform = 'scale(1)'; }}
           >
-            🗑
+            
           </button>
           <span style={{ fontSize: 11, color: '#9B9484', userSelect: 'none' }}>
             {isExpanded ? '▲ Collapse' : '▼ Manage'}
@@ -462,7 +462,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
                       onMouseOver={(e) => { e.currentTarget.style.background = '#7C5CFC'; e.currentTarget.style.color = '#fff'; }}
                       onMouseOut={(e) => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.color = '#7C5CFC'; }}
                     >
-                      ✏️ Edit Information
+                      Edit Information
                     </button>
                   ) : (
                     <button
@@ -612,7 +612,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
                         opacity: saving ? 0.7 : 1,
                       }}
                     >
-                      {saving ? 'Saving changes…' : '💾 Save Changes'}
+                      {saving ? 'Saving changes…' : 'Save Changes'}
                     </button>
                     <button
                       type="button"
@@ -756,7 +756,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
                                 gap: 4,
                               }}
                             >
-                              ⚠️ Revoke to Pending
+                              Revoke to Pending
                             </button>
                             <button
                               type="button"
@@ -791,14 +791,14 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
                                   cursor: actionLoading === reg.id ? 'not-allowed' : 'pointer',
                                 }}
                               >
-                                💾 Update Note
+                                Update Note
                               </button>
                             )}
                             <button
                               type="button"
                               onClick={async () => {
                                 await (onSetStatus || onApprove)(reg.id, 'VERIFIED', decisionNotes || reg.admin_notes || 'Welcome to the MSAP Alumni Society!');
-                                alert(`🎉 Welcome & congratulatory email dispatched to ${reg.email}!`);
+                                alert(`Welcome & congratulatory email dispatched to ${reg.email}!`);
                               }}
                               disabled={actionLoading === reg.id}
                               style={{
@@ -816,7 +816,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
                               }}
                               title="Send or resend the welcome & congratulations email to this verified alumnus"
                             >
-                              ✉️ Resend Welcome Email
+                              Resend Welcome Email
                             </button>
                             <button
                               type="button"
@@ -834,7 +834,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
                                 cursor: actionLoading === reg.id ? 'not-allowed' : 'pointer',
                               }}
                             >
-                              🗑 Delete User
+                              Delete User
                             </button>
                           </div>
                         </div>
@@ -894,7 +894,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
                                   cursor: actionLoading === reg.id ? 'not-allowed' : 'pointer',
                                 }}
                               >
-                                💾 Save New Note
+                                Save New Note
                               </button>
                             )}
                             <button
@@ -913,7 +913,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
                                 cursor: actionLoading === reg.id ? 'not-allowed' : 'pointer',
                               }}
                             >
-                              🗑 Delete Permanently
+                              Delete Permanently
                             </button>
                           </div>
                         </div>
@@ -982,7 +982,7 @@ function RegistrationRow({ reg, isExpanded, onToggle, onSetStatus, onApprove, on
                               }}
                               title="Permanently remove from database"
                             >
-                              🗑 Delete
+                              Delete
                             </button>
                           </div>
                         </div>
@@ -1601,7 +1601,7 @@ export default function AdminDashboardPage() {
               transition: 'all 0.2s ease',
             }}
           >
-            <span>{darkMode ? '🌙 Dark Mode' : '☀️ Light Mode'}</span>
+            <span>{darkMode ? 'Dark Mode' : 'Light Mode'}</span>
             <span style={{
               display: 'inline-block',
               width: 16,
@@ -1711,7 +1711,7 @@ export default function AdminDashboardPage() {
             <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 160 }}>
               <input
                 type="text"
-                placeholder="🔍 Search name, email, phone, location..."
+                placeholder="Search name, email, phone, location..."
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -1749,7 +1749,7 @@ export default function AdminDashboardPage() {
                 cursor: 'pointer',
               }}
             >
-              <option value="">🏛️ All Colleges</option>
+              <option value="">All Colleges</option>
               <option value="Fergusson">Fergusson College</option>
               <option value="COEP">COEP</option>
               <option value="Symbiosis">Symbiosis International</option>
@@ -1780,7 +1780,7 @@ export default function AdminDashboardPage() {
                 cursor: 'pointer',
               }}
             >
-              <option value="">🎓 All Batch Decades</option>
+              <option value="">All Batch Decades</option>
               <option value="1970">1970s (1970–1979)</option>
               <option value="1980">1980s (1980–1989)</option>
               <option value="1990">1990s (1990–1999)</option>
@@ -1837,7 +1837,7 @@ export default function AdminDashboardPage() {
             }}
             title="Download verified and registered alumni roster as CSV spreadsheet"
           >
-            <span>{exportingCSV ? '⏳' : '📥'}</span>
+            <span>{exportingCSV ? '' : ''}</span>
             <span>{exportingCSV ? 'Exporting...' : 'Export to CSV'}</span>
           </button>
         </div>

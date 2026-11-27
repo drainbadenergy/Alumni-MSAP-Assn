@@ -149,8 +149,7 @@ export default function ProfilePage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         {/* Academic Heritage Card */}
         <div className="bg-card rounded-lg border border-main p-6 shadow-sm">
-          <div className="flex items-center gap-2.5 pb-4 border-b border-main/60 mb-5">
-            <span className="text-xl">🎓</span>
+          <div className="pb-4 border-b border-main/60 mb-5">
             <h2 className="font-display text-lg font-bold text-ink">Pune Academic Heritage</h2>
           </div>
           <dl className="space-y-4 text-sm">
@@ -171,8 +170,7 @@ export default function ProfilePage() {
 
         {/* Professional & Location Card */}
         <div className="bg-card rounded-lg border border-main p-6 shadow-sm">
-          <div className="flex items-center gap-2.5 pb-4 border-b border-main/60 mb-5">
-            <span className="text-xl">💼</span>
+          <div className="pb-4 border-b border-main/60 mb-5">
             <h2 className="font-display text-lg font-bold text-ink">Professional & Location</h2>
           </div>
           <dl className="space-y-4 text-sm">
@@ -193,8 +191,7 @@ export default function ProfilePage() {
 
         {/* Contact Information Card */}
         <div className="bg-card rounded-lg border border-main p-6 shadow-sm">
-          <div className="flex items-center gap-2.5 pb-4 border-b border-main/60 mb-5">
-            <span className="text-xl">📞</span>
+          <div className="pb-4 border-b border-main/60 mb-5">
             <h2 className="font-display text-lg font-bold text-ink">Contact Details</h2>
           </div>
           <dl className="space-y-4 text-sm">
@@ -215,8 +212,7 @@ export default function ProfilePage() {
 
         {/* Membership Standing Card */}
         <div className="bg-card rounded-lg border border-main p-6 shadow-sm">
-          <div className="flex items-center gap-2.5 pb-4 border-b border-main/60 mb-5">
-            <span className="text-xl">🏛️</span>
+          <div className="pb-4 border-b border-main/60 mb-5">
             <h2 className="font-display text-lg font-bold text-ink">Membership Standing</h2>
           </div>
           <dl className="space-y-4 text-sm">

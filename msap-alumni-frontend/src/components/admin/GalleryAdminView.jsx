@@ -170,7 +170,7 @@ export default function GalleryAdminView({ darkMode = false }) {
           onMouseOver={(e) => (e.currentTarget.style.transform = 'translateY(-1px)')}
           onMouseOut={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
         >
-          <span>📸</span> Add Photo
+          <span></span> Add Photo
         </button>
       </div>
 

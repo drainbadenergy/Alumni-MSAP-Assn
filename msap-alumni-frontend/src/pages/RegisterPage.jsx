@@ -408,7 +408,7 @@ export default function RegisterPage() {
           {/* Only display general top banner if the error cannot be mapped to an individual field */}
           {generalError && (
             <div className="mx-6 sm:mx-8 mt-6 p-4 border border-red-300 bg-red-50 text-red-800 text-sm leading-relaxed flex items-start gap-3">
-              <span aria-hidden="true" className="shrink-0 text-base mt-0.5">⚠️</span>
+              <span aria-hidden="true" className="shrink-0 text-base mt-0.5"></span>
               <p className="font-medium">{generalError}</p>
             </div>
           )}

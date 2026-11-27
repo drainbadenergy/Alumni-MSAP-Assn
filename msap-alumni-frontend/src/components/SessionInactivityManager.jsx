@@ -223,7 +223,7 @@ export default function SessionInactivityManager() {
       {/* Toast Notice when returned after session expiration */}
       {logoutNotice && (
         <div className="fixed top-5 right-5 z-[9999] max-w-md bg-stone-900 text-white p-4 rounded-sm shadow-2xl border-l-4 border-amber-500 flex items-start gap-3">
-          <span className="text-xl">⏳</span>
+          <span className="text-xl"></span>
           <div className="flex-1 text-xs">
             <p className="font-bold text-sm text-amber-400 mb-0.5">Session Expired</p>
             <p className="text-white/80 leading-relaxed">
@@ -245,7 +245,7 @@ export default function SessionInactivityManager() {
           <div className="bg-card max-w-md w-full border border-main rounded-sm shadow-2xl overflow-hidden">
             <div className="bg-section-alt p-5 border-b border-main flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-700 text-xl font-bold">
-                ⏱️
+                
               </div>
               <div>
                 <h3 className="font-display font-bold text-ink text-base">Session Inactivity Notice</h3>

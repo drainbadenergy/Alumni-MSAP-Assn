@@ -14,32 +14,26 @@ const LIFETIME_PERKS = [
 
 const PERKS_GRID = [
   {
-    icon: '🤝',
     title: '50-Year Cross-Batch Network',
     desc: 'Connect with senior administrators, doctors, engineers, advocates, artists, and entrepreneurs who studied in Pune from 1973 to present.',
   },
   {
-    icon: '🧭',
     title: 'Career & Student Mentorship',
     desc: 'Offer or receive career counseling, higher education guidance, and professional insights for youth from Manipur navigating opportunities.',
   },
   {
-    icon: '🌳',
     title: 'Community Impact & Initiatives',
     desc: 'Participate directly in flagship social causes like the 7-programme Tree Plantation Drive across Manipur and humanitarian outreach.',
   },
   {
-    icon: '🎉',
     title: 'Annual Reunions & Gatherings',
     desc: 'Rekindle golden memories at high-profile reunions such as the 50th Golden Jubilee in Pune and annual New Year get-togethers.',
   },
   {
-    icon: '🗳️',
     title: 'Governance & Society Rights',
     desc: 'Cast votes in the Annual General Body Meeting, propose resolutions, and help shape the future policies of the alumni body.',
   },
   {
-    icon: '🛡️',
     title: 'Verified & Secure Directory',
     desc: 'All profiles undergo human admin verification to ensure authentic, spam-free, privacy-conscious communication.',
   },
@@ -187,12 +181,9 @@ export default function MembershipPage() {
 
         {/* Fund Allocation Notice */}
         <div className="max-w-3xl mx-auto mt-12 p-6 bg-section-alt border border-main rounded-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone">
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">🏛️</span>
-            <div>
-              <strong className="block text-ink text-sm font-bold">100% Transparent Financial Governance</strong>
-              <span>All contributions are deposited into the registered society account and audited annually before the AGBM.</span>
-            </div>
+          <div>
+            <strong className="block text-ink text-sm font-bold">100% Transparent Financial Governance</strong>
+            <span>All contributions are deposited into the registered society account and audited annually before the AGBM.</span>
           </div>
           <Link to="/about" className="text-lavender font-bold hover:underline shrink-0">
             Read Society By-Laws →
@@ -211,13 +202,13 @@ export default function MembershipPage() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {PERKS_GRID.map((perk) => (
+          {PERKS_GRID.map((perk, idx) => (
             <div
               key={perk.title}
               className="p-7 bg-card border border-main rounded-sm hover:border-lavender/50 transition-colors"
             >
-              <span className="text-3xl p-3 bg-section-alt rounded-sm border border-main/60 inline-block mb-4">
-                {perk.icon}
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-lavender block mb-3">
+                {String(idx + 1).padStart(2, '0')}
               </span>
               <h3 className="font-display font-bold text-ink text-xl mb-2">{perk.title}</h3>
               <p className="text-stone text-xs sm:text-[13px] leading-relaxed">{perk.desc}</p>
