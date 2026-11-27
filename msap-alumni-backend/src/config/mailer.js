@@ -93,6 +93,11 @@ if (isSmtpConfigured) {
     port: env.SMTP_PORT,
     /** Use SSL (port 465) or STARTTLS (port 587). */
     secure: env.SMTP_PORT === 465,
+    /** Force IPv4 — cloud hosts like Render do not route outbound IPv6 (avoids ENETUNREACH). */
+    family: 4,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
     auth: {
       user: env.SMTP_USER,
       pass: env.SMTP_PASS,
