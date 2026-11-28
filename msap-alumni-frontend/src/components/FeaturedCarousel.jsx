@@ -37,7 +37,7 @@ export default function FeaturedCarousel({ albums }) {
 
   return (
     <div
-      className="relative w-full"
+      className="relative w-full touch-pan-y"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -97,8 +97,8 @@ export default function FeaturedCarousel({ albums }) {
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
-              i === current ? 'bg-primary w-5' : 'bg-stone/30 hover:bg-stone/50'
+            className={`h-2 rounded-xs transition-[width,background-color] duration-200 ${
+              i === current ? 'bg-primary w-6' : 'bg-stone/30 hover:bg-stone/50 w-2'
             }`}
             aria-label={`Go to slide ${i + 1}`}
           />

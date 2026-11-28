@@ -51,6 +51,11 @@
   --status-verified-bg: #DCFCE7;
   --status-rejected: #DC2626;
   --status-rejected-bg: #FEE2E2;
+
+  /* --- Motion Curves --- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @theme {
@@ -110,6 +115,23 @@
   html {
     scroll-behavior: smooth;
     background-color: var(--bg-page);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button, [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  @media (pointer: coarse) {
+    input, textarea, select {
+      font-size: 16px;
+    }
   }
 
   body {
@@ -229,29 +251,40 @@
     box-shadow: 0 2px 8px rgba(58, 27, 115, 0.08);
   }
 
-  /* Button micro-interactions */
+  /* Button & card micro-interactions (pointer-gated hover + tactile press) */
   .btn-hover {
-    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .btn-hover:hover {
-    transform: translateY(-1.5px);
+    transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   }
   .btn-hover:active {
-    transform: translateY(0.5px);
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .card-lift {
+    transition: transform 180ms var(--ease-out), border-color 180ms ease, background-color 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-hover:hover {
+      transform: translateY(-1px);
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      border-color: var(--lavender-border-strong);
+    }
   }
 
   .animate-heroIn {
-    animation: heroIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: heroIn 0.7s var(--ease-out) both;
   }
 
   .animate-heroInDelay {
-    animation: heroIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+    animation: heroIn 0.78s var(--ease-out) 0.14s both;
   }
 
   @keyframes heroIn {
     from {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(14px);
     }
     to {
       opacity: 1;
@@ -264,7 +297,7 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    opacity: 0.65;
+    opacity: 0.6;
     color: var(--lavender-dark);
   }
 
@@ -272,17 +305,16 @@
   .meitei-rule::after {
     content: '';
     flex: 1;
-    height: 1.5px;
+    height: 1px;
     background: linear-gradient(90deg, transparent, currentColor 25%, currentColor 75%, transparent);
   }
 
   .meitei-rule-diamond {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     background: currentColor;
     transform: rotate(45deg);
     flex-shrink: 0;
-    box-shadow: 0 0 8px rgba(58, 27, 115, 0.3);
   }
 }
 
@@ -325,10 +357,7 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     text-decoration-color: transparent;
-    transition: text-decoration-color 0.2s ease;
-  }
-  .link-underline:hover {
-    text-decoration-color: currentColor;
+    transition: text-decoration-color 150ms var(--ease-out);
   }
 
   /* Compact "read more" affordance */
@@ -339,16 +368,22 @@
     font-weight: 700;
     font-size: 0.875rem;
     color: var(--text-main);
-    transition: color 0.2s ease;
-  }
-  .text-link:hover {
-    color: var(--primary);
+    transition: color 150ms ease;
   }
   .text-link .arrow {
-    transition: transform 0.2s ease;
+    transition: transform 160ms var(--ease-out);
   }
-  .text-link:hover .arrow {
-    transform: translateX(3px);
+
+  @media (hover: hover) and (pointer: fine) {
+    .link-underline:hover {
+      text-decoration-color: currentColor;
+    }
+    .text-link:hover {
+      color: var(--primary);
+    }
+    .text-link:hover .arrow {
+      transform: translateX(3px);
+    }
   }
 
   /* Flat, hairline-bordered media/unit panel (restrained alternative to cards) */

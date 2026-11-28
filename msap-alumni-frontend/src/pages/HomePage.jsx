@@ -34,7 +34,7 @@ export default function HomePage() {
           </p>
           <Link
             to="/membership"
-            className="inline-block bg-[#FAF8F4] hover:bg-white text-ink text-base font-bold px-9 py-4 rounded-sm transition-colors"
+            className="btn-hover inline-block bg-[#FAF8F4] hover:bg-white text-ink text-base font-bold px-9 py-4 rounded-sm transition-colors"
           >
             Join the alumni network
           </Link>

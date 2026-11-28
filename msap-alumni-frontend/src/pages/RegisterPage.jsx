@@ -44,7 +44,7 @@ function FormField({
           aria-describedby={hasError ? `${name}-error` : undefined}
           className={`w-full border bg-white pl-4 ${
             isPassword ? 'pr-11' : 'pr-4'
-          } py-3 rounded-sm text-[15px] text-ink font-medium transition-all placeholder:text-muted/50 ${
+          } py-3 rounded-sm text-[15px] text-ink font-medium transition-colors placeholder:text-muted/50 ${
             hasError
               ? 'border-red-500 bg-red-50/20 focus:border-red-600 focus:ring-2 focus:ring-red-200 focus:outline-none'
               : 'border-main focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/25'
@@ -430,7 +430,7 @@ export default function RegisterPage() {
                 type="button"
                 onClick={handleGoogleAutofill}
                 disabled={googleLoading}
-                className="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-parchment border border-main px-4 py-2.5 rounded-sm text-xs font-bold text-ink shadow-xs transition-all cursor-pointer shrink-0 disabled:opacity-60"
+                className="btn-hover inline-flex items-center justify-center gap-2.5 bg-white hover:bg-parchment border border-main px-4 py-2.5 rounded-sm text-xs font-bold text-ink transition-colors cursor-pointer shrink-0 disabled:opacity-60"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>

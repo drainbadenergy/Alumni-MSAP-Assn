@@ -100,7 +100,7 @@ export default function ProfilePage() {
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
           {/* Monogram Initials Avatar (Strictly text-based, no image uploads) */}
           <div
-            className="w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-white font-display text-2xl sm:text-3xl font-bold shadow-md shrink-0 select-none bg-gradient-to-br from-lavender to-lavender-dark ring-4 ring-lavender/20"
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-[#FAF8F4] font-display text-2xl sm:text-3xl font-bold shrink-0 select-none bg-lavender-dark border border-main"
             aria-label={`Initials for ${user.fullName || 'Member'}`}
           >
             {getInitials(user.fullName || user.email)}
@@ -117,11 +117,11 @@ export default function ProfilePage() {
 
               {/* Status and Role Badges */}
               <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 mt-2 sm:mt-0">
-                <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border ${rolePillClass}`}>
+                <span className={`inline-flex items-center px-3 py-1 rounded-xs text-xs font-bold border ${rolePillClass}`}>
                   {roleLabel}
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xs text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
                   {user.status === 'VERIFIED' ? 'Verified Member' : user.status || 'Active'}
                 </span>
               </div>

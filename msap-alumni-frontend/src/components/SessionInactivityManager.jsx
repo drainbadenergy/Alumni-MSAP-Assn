@@ -222,17 +222,16 @@ export default function SessionInactivityManager() {
     <>
       {/* Toast Notice when returned after session expiration */}
       {logoutNotice && (
-        <div className="fixed top-5 right-5 z-[9999] max-w-md bg-stone-900 text-white p-4 rounded-sm shadow-2xl border-l-4 border-amber-500 flex items-start gap-3">
-          <span className="text-xl"></span>
+        <div className="fixed top-5 right-5 z-[9999] max-w-md bg-ink text-[#FAF8F4] p-4 rounded-sm border border-main border-l-4 border-l-lavender flex items-start gap-3">
           <div className="flex-1 text-xs">
-            <p className="font-bold text-sm text-amber-400 mb-0.5">Session Expired</p>
-            <p className="text-white/80 leading-relaxed">
+            <p className="font-bold text-sm text-[#FAF8F4] mb-0.5">Session Expired</p>
+            <p className="text-[#DCD2F2] leading-relaxed">
               You were signed out after 24 hours of inactivity for your account security. Please sign in again.
             </p>
           </div>
           <button
             onClick={() => setLogoutNotice(false)}
-            className="text-white/60 hover:text-white font-bold text-sm ml-2 cursor-pointer"
+            className="text-white/70 hover:text-white font-bold text-sm ml-2 cursor-pointer"
           >
             ✕
           </button>
@@ -241,18 +240,13 @@ export default function SessionInactivityManager() {
 
       {/* Inactivity Warning Modal */}
       {showWarning && isAuthenticated && (
-        <div className="fixed inset-0 z-[9999] bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-card max-w-md w-full border border-main rounded-sm shadow-2xl overflow-hidden">
-            <div className="bg-section-alt p-5 border-b border-main flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-700 text-xl font-bold">
-                
-              </div>
-              <div>
-                <h3 className="font-display font-bold text-ink text-base">Session Inactivity Notice</h3>
-                <p className="text-xs text-muted">
-                  {isAdmin ? 'Administrator Portal' : 'Alumni Network'}
-                </p>
-              </div>
+        <div className="fixed inset-0 z-[9999] bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-card max-w-md w-full border border-main rounded-sm overflow-hidden">
+            <div className="bg-section-alt p-5 border-b border-main">
+              <h3 className="font-display font-bold text-ink text-base">Session Inactivity Notice</h3>
+              <p className="text-xs text-muted mt-0.5">
+                {isAdmin ? 'Administrator Portal' : 'Alumni Network'}
+              </p>
             </div>
 
             <div className="p-6 space-y-4">
@@ -260,7 +254,7 @@ export default function SessionInactivityManager() {
                 You have been inactive for an extended period. For your security, your session will automatically close in:
               </p>
 
-              <div className="py-3 px-4 bg-amber-50 border border-amber-200 rounded-sm flex items-center justify-center gap-2 text-amber-900 font-mono font-bold text-2xl tracking-wider">
+              <div className="py-3 px-4 bg-section-alt border border-main rounded-sm flex items-center justify-center text-ink font-mono font-bold text-2xl tracking-wider">
                 <span>{formatCountdown(remainingSeconds)}</span>
               </div>
 
@@ -273,14 +267,14 @@ export default function SessionInactivityManager() {
               <button
                 type="button"
                 onClick={performInactivityLogout}
-                className="px-4 py-2 text-xs font-bold text-stone hover:text-ink border border-main bg-white hover:bg-page rounded-sm transition-all cursor-pointer"
+                className="btn-hover px-4 py-2 text-xs font-bold text-stone hover:text-ink border border-main bg-white hover:bg-page rounded-sm transition-colors cursor-pointer"
               >
                 Sign Out Now
               </button>
               <button
                 type="button"
                 onClick={extendSession}
-                className="px-5 py-2 text-xs font-bold text-white bg-lavender hover:bg-lavender-dark rounded-sm shadow-sm transition-all cursor-pointer"
+                className="btn-hover px-5 py-2 text-xs font-bold text-white bg-lavender hover:bg-lavender-dark rounded-sm transition-colors cursor-pointer"
               >
                 Stay Signed In →
               </button>

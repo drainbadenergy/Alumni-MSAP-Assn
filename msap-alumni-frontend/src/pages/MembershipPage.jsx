@@ -96,7 +96,7 @@ export default function MembershipPage() {
             <div className="flex flex-wrap items-center gap-4 mt-8">
               <Link
                 to="/register"
-                className="bg-lavender hover:bg-lavender-dark text-white font-bold px-8 py-4 rounded-sm transition-all shadow-[0_8px_25px_rgba(78,45,146,0.25)] text-base flex items-center gap-2"
+                className="btn-hover bg-lavender hover:bg-lavender-dark text-white font-bold px-8 py-4 rounded-sm text-base flex items-center gap-2"
               >
                 <span>Proceed to Registration Form</span>
                 <span>→</span>
@@ -123,8 +123,8 @@ export default function MembershipPage() {
         </div>
 
         {/* Highlighted Lifetime Card */}
-        <div className="max-w-3xl mx-auto bg-card rounded-sm border-2 border-lavender shadow-[0_12px_40px_rgba(78,45,146,0.18)] relative overflow-hidden">
-          <div className="bg-gradient-to-r from-lavender to-lavender-dark text-white px-8 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-widest">
+        <div className="max-w-3xl mx-auto bg-card rounded-sm border border-lavender relative overflow-hidden">
+          <div className="bg-lavender-dark text-[#FAF8F4] px-8 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-widest">
             <span>Life Member Status</span>
             <span>Permanent Association</span>
           </div>
@@ -171,7 +171,7 @@ export default function MembershipPage() {
               </div>
               <Link
                 to="/register"
-                className="w-full sm:w-auto bg-lavender hover:bg-lavender-dark text-white font-bold px-8 py-3.5 rounded-sm text-sm uppercase tracking-wider transition-all shadow-md text-center shrink-0"
+                className="btn-hover w-full sm:w-auto bg-lavender hover:bg-lavender-dark text-white font-bold px-8 py-3.5 rounded-sm text-sm uppercase tracking-wider text-center shrink-0"
               >
                 Fill Registration Details →
               </Link>

@@ -30,6 +30,7 @@ backups/
 # ─── Hosting / CLI Local Metadata ───────────────────────────────────────────────
 .vercel/
 .netlify/
+.agents/
 
 # ─── IDE / Editor Directories ────────────────────────────────────────────────────
 .idea/

@@ -128,11 +128,11 @@ export default function Navbar() {
               <div className="flex items-center gap-3">
                 <Link
                   to="/profile"
-                  className="flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-main/80 hover:border-lavender/50 hover:bg-card/80 transition-all group shadow-xs"
+                  className="flex items-center gap-2.5 px-3 py-1.5 rounded-sm border border-main hover:border-lavender/60 hover:bg-section-alt/60 transition-colors group"
                   title="View your verified alumni profile"
                 >
                   {/* Monogram initials circle (Strictly text-based, NO profile pictures) */}
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs bg-gradient-to-br from-lavender to-lavender-dark shadow-sm shrink-0 select-none">
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-[#FAF8F4] font-bold text-xs bg-lavender-dark shrink-0 select-none">
                     {getInitials(currentUser.fullName || currentUser.email)}
                   </div>
                   <div className="flex flex-col text-left">
@@ -154,7 +154,7 @@ export default function Navbar() {
                 {isStaff && (
                   <Link
                     to="/admin"
-                    className="px-3 py-1.5 bg-lavender/10 hover:bg-lavender text-lavender-dark hover:text-white rounded text-xs font-bold transition-all border border-lavender/30 whitespace-nowrap"
+                    className="btn-hover px-3 py-1.5 bg-lavender/10 hover:bg-lavender text-lavender-dark hover:text-white rounded-xs text-xs font-bold transition-colors border border-lavender/30 whitespace-nowrap"
                     title="Launch Content Management / Admin Portal"
                   >
                     Editorial Portal
@@ -176,7 +176,7 @@ export default function Navbar() {
                 </Link>
                 <Link
                   to="/membership"
-                  className="bg-lavender hover:bg-lavender-dark text-white text-[15px] font-bold px-5 py-2.5 rounded-sm transition-colors"
+                  className="btn-hover bg-lavender hover:bg-lavender-dark text-white text-[15px] font-bold px-5 py-2.5 rounded-sm transition-colors"
                 >
                   Register
                 </Link>
@@ -231,7 +231,7 @@ export default function Navbar() {
                     to="/profile"
                     className="flex items-center gap-3 p-3 rounded bg-parchment/60 border border-main"
                   >
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm bg-gradient-to-br from-lavender to-lavender-dark shadow-sm shrink-0 select-none">
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center text-[#FAF8F4] font-bold text-sm bg-lavender-dark shrink-0 select-none">
                       {getInitials(currentUser.fullName || currentUser.email)}
                     </div>
                     <div>

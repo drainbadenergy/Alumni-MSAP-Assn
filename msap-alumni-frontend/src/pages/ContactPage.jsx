@@ -157,7 +157,7 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Dr. Ngangom Luwang"
-                        className="w-full border border-main bg-white px-4 py-3 rounded-sm text-sm text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/25 transition-all"
+                        className="w-full border border-main bg-white px-4 py-3 rounded-sm text-sm text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-colors"
                       />
                     </div>
                     <div>
@@ -171,7 +171,7 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="name@email.com"
-                        className="w-full border border-main bg-white px-4 py-3 rounded-sm text-sm text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/25 transition-all"
+                        className="w-full border border-main bg-white px-4 py-3 rounded-sm text-sm text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-colors"
                       />
                     </div>
                   </div>
@@ -187,7 +187,7 @@ export default function ContactPage() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full border border-main bg-white px-4 py-3 rounded-sm text-sm text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/25 transition-all"
+                        className="w-full border border-main bg-white px-4 py-3 rounded-sm text-sm text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-colors"
                       />
                     </div>
                     <div>
@@ -198,7 +198,7 @@ export default function ContactPage() {
                         id="contact-subject"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full border border-main bg-white px-4 py-3 rounded-sm text-sm text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/25 transition-all"
+                        className="w-full border border-main bg-white px-4 py-3 rounded-sm text-sm text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-colors"
                       >
                         <option value="Membership Enquiry">Membership & Verification Inquiry</option>
                         <option value="Reunion & Events">Annual Reunion & Event Registration</option>
@@ -220,14 +220,14 @@ export default function ContactPage() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Please write your detailed message, batch details (if applicable), or queries here..."
-                      className="w-full border border-main bg-white p-4 rounded-sm text-sm text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/25 transition-all placeholder:text-muted/50"
+                      className="w-full border border-main bg-white p-4 rounded-sm text-sm text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-colors placeholder:text-muted/50"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full sm:w-auto bg-lavender hover:bg-lavender-dark text-white font-bold px-8 py-3.5 rounded-sm transition-all shadow-sm cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="btn-hover w-full sm:w-auto bg-lavender hover:bg-lavender-dark text-white font-bold px-8 py-3.5 rounded-sm transition-colors cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {loading ? 'Sending Message...' : 'Submit Inquiry to Secretariat →'}
                   </button>

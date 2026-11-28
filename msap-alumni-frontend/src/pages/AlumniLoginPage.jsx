@@ -385,9 +385,9 @@ export default function AlumniLoginPage() {
                   setError('');
                   setErrorType('');
                 }}
-                className={`py-2.5 px-3 text-[13px] font-bold rounded-sm transition-all cursor-pointer ${
+                className={`py-2.5 px-3 text-[13px] font-bold rounded-sm transition-colors cursor-pointer ${
                   mode === 'login'
-                    ? 'bg-card text-ink shadow-sm'
+                    ? 'bg-card text-ink border border-main/60'
                     : 'text-stone/70 hover:text-ink'
                 }`}
               >
@@ -400,9 +400,9 @@ export default function AlumniLoginPage() {
                   setError('');
                   setErrorType('');
                 }}
-                className={`py-2.5 px-3 text-[13px] font-bold rounded-sm transition-all cursor-pointer ${
+                className={`py-2.5 px-3 text-[13px] font-bold rounded-sm transition-colors cursor-pointer ${
                   mode === 'setPassword'
-                    ? 'bg-card text-ink shadow-sm'
+                    ? 'bg-card text-ink border border-main/60'
                     : 'text-stone/70 hover:text-ink'
                 }`}
               >
@@ -433,19 +433,16 @@ export default function AlumniLoginPage() {
                   </div>
                   <Link
                     to="/register"
-                    className="inline-block w-full text-center bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-sm transition-all shadow-sm"
+                    className="btn-hover inline-block w-full text-center bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-sm transition-colors"
                   >
                     Submit Alumni Verification Application →
                   </Link>
                 </div>
               ) : errorType === 'pending' ? (
                 <div className="p-4 rounded-sm border border-amber-300 bg-amber-100/70 text-amber-900 text-sm leading-relaxed space-y-1.5">
-                  <div className="flex items-start gap-2">
-                    <span className="text-base"></span>
-                    <div>
-                      <strong className="block font-bold text-amber-950">Verification Under Review</strong>
-                      <span>{error}</span>
-                    </div>
+                  <div>
+                    <strong className="block font-bold text-amber-950">Verification Under Review</strong>
+                    <span>{error}</span>
                   </div>
                   <p className="text-xs text-amber-800 mt-1">
                     Once the administrator verifies your credentials, you will receive an email confirmation.
@@ -453,12 +450,9 @@ export default function AlumniLoginPage() {
                 </div>
               ) : errorType === 'needs_password' ? (
                 <div className="p-4 rounded-sm border border-lavender/40 bg-[#E4DCF5] text-lavender text-sm leading-relaxed space-y-2.5">
-                  <div className="flex items-start gap-2">
-                    <span className="text-base"></span>
-                    <div>
-                      <strong className="block font-bold">Account Approved!</strong>
-                      <span>{error}</span>
-                    </div>
+                  <div>
+                    <strong className="block font-bold">Account Approved!</strong>
+                    <span>{error}</span>
                   </div>
                   <button
                     type="button"
@@ -467,7 +461,7 @@ export default function AlumniLoginPage() {
                       setError('');
                       setErrorType('');
                     }}
-                    className="w-full bg-lavender hover:bg-lavender-dark text-white font-bold py-2.5 px-4 rounded-sm transition-all shadow-sm cursor-pointer"
+                    className="btn-hover w-full bg-lavender hover:bg-lavender-dark text-white font-bold py-2.5 px-4 rounded-sm transition-colors cursor-pointer"
                   >
                     Set Your Password Now →
                   </button>
@@ -489,7 +483,7 @@ export default function AlumniLoginPage() {
                   type="button"
                   onClick={handleGoogleSignIn}
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-3 border border-main bg-white hover:bg-page text-ink font-bold py-3.5 px-4 rounded-sm shadow-2xs transition-all hover:border-lavender hover:-translate-y-0.5 cursor-pointer disabled:opacity-60 text-sm"
+                  className="btn-hover w-full flex items-center justify-center gap-3 border border-main bg-white hover:bg-page text-ink font-bold py-3.5 px-4 rounded-sm transition-colors hover:border-lavender cursor-pointer disabled:opacity-60 text-sm"
                 >
                   <svg className="w-5 h-5" viewBox="0 0 24 24">
                     <path
@@ -537,7 +531,7 @@ export default function AlumniLoginPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     placeholder="you@email.com"
-                    className="w-full border border-main bg-white pl-4 pr-4 py-3 rounded-sm text-[15px] text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/25 transition-all placeholder:text-muted/50"
+                    className="w-full border border-main bg-white pl-4 pr-4 py-3 rounded-sm text-[15px] text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-colors placeholder:text-muted/50"
                   />
                   {mode === 'forgot' && (
                     <p className="text-xs text-muted mt-1.5">
@@ -589,7 +583,7 @@ export default function AlumniLoginPage() {
                         ? '••••••••'
                         : 'Min. 8 chars (uppercase, lowercase, number, symbol)'
                     }
-                    className="w-full border border-main bg-white pl-4 pr-4 py-3 rounded-sm text-[15px] text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/25 transition-all placeholder:text-muted/50"
+                    className="w-full border border-main bg-white pl-4 pr-4 py-3 rounded-sm text-[15px] text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-colors placeholder:text-muted/50"
                   />
                 </div>
               )}
@@ -607,7 +601,7 @@ export default function AlumniLoginPage() {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
                     placeholder="Re-enter your new password"
-                    className="w-full border border-main bg-white pl-4 pr-4 py-3 rounded-sm text-[15px] text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/25 transition-all placeholder:text-muted/50"
+                    className="w-full border border-main bg-white pl-4 pr-4 py-3 rounded-sm text-[15px] text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-colors placeholder:text-muted/50"
                   />
                   <p className="text-[11px] text-muted mt-1.5">
                     Must be at least 8 characters with upper & lowercase letters, a number, and a symbol.
@@ -619,7 +613,7 @@ export default function AlumniLoginPage() {
                 id="alumni-submit-btn"
                 type="submit"
                 disabled={loading}
-                className="w-full btn-hover bg-lavender hover:bg-lavender-dark text-white font-bold py-4 rounded-sm shadow-[0_8px_25px_rgba(78,45,146,0.3)] transition-all text-[15px] disabled:opacity-50 cursor-pointer mt-2 flex items-center justify-center gap-2"
+                className="w-full btn-hover bg-lavender hover:bg-lavender-dark text-white font-bold py-4 rounded-sm text-[15px] disabled:opacity-50 cursor-pointer mt-2 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <span>Processing...</span>
@@ -675,7 +669,7 @@ export default function AlumniLoginPage() {
       {/* Google Account Fallback Modal */}
       {showGoogleModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-card border border-main rounded-sm shadow-2xl max-w-md w-full p-6 sm:p-8 animate-heroIn">
+          <div className="bg-card border border-main rounded-sm max-w-md w-full p-6 sm:p-8 animate-heroIn">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2.5">
                 <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -720,7 +714,7 @@ export default function AlumniLoginPage() {
                   onChange={(e) => setGoogleModalEmail(e.target.value)}
                   required
                   placeholder="your.google.account@gmail.com"
-                  className="w-full border border-main bg-white pl-4 pr-4 py-3 rounded-sm text-[15px] text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/25 transition-all"
+                  className="w-full border border-main bg-white pl-4 pr-4 py-3 rounded-sm text-[15px] text-ink font-medium focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-colors"
                   autoFocus
                 />
               </div>
